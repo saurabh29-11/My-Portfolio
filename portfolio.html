@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saurabh Saini – Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09061a;--panel:rgba(26,18,56,.72);--line:rgba(139,92,246,.35);--text:#ece9ff;--mute:#9a93c4;--v:#8b5cf6;--c:#22d3ee;--p:#f472b6;--g0:#1d1840;--g1:#14532d;--g2:#15803d;--g3:#22c55e;--g4:#86efac}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:radial-gradient(1200px 700px at 70% -10%,#2a1565,transparent),var(--bg);color:var(--text);font:400 16px/1.6 Sora,system-ui,sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.08}
+/* 3D floor */
+.floor{position:fixed;left:-50%;right:-50%;bottom:0;height:55vh;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/60px 60px;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;animation:fl 4s linear infinite;mask-image:linear-gradient(transparent,#000 70%);-webkit-mask-image:linear-gradient(transparent,#000 70%);pointer-events:none}
+@keyframes fl{to{background-position:0 60px,0 0}}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px);max-width:96vw;overflow-x:auto}
+nav a{padding:8px 16px;border-radius:999px;font-size:14px;color:var(--mute);white-space:nowrap;transition:.25s}
+nav a:hover{color:var(--text)}nav a.on{background:linear-gradient(135deg,var(--v),var(--c));color:#08051a;font-weight:600}
+.page{position:fixed;inset:0;overflow-y:auto;padding:96px 22px 60px;display:none;perspective:1400px}
+.page.show{display:block;animation:in .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:rotateY(-18deg) translateZ(-120px) translateX(60px)}}
+.in{max-width:1000px;margin:0 auto}
+h2{font-size:clamp(28px,5vw,46px);margin-bottom:8px;font-weight:800}
+.sub{color:var(--mute);margin-bottom:30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{padding:12px 22px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:15px;background:var(--panel);transition:.25s}
+.btn:hover{border-color:var(--c);transform:translateY(-3px);box-shadow:0 10px 30px -10px var(--c)}
+.btn.main{background:linear-gradient(135deg,var(--v),var(--c));color:#08051a;border:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(10px)}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s}
+.tilt:hover{box-shadow:0 30px 60px -25px var(--v)}
+.tilt>*{transform:translateZ(26px)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;min-height:68vh}
+.hero h1{font-size:clamp(34px,6.4vw,70px);font-weight:800;background:linear-gradient(120deg,#fff,var(--c) 60%,var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:18px 0 26px;color:var(--mute);font-size:18px;max-width:46ch}
+.scene{height:300px;perspective:900px;display:grid;place-items:center}
+.cube{width:150px;height:150px;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.cube b{position:absolute;inset:0;display:grid;place-items:center;font:800 24px Unbounded;border:2px solid var(--c);background:rgba(34,211,238,.08);box-shadow:inset 0 0 30px rgba(139,92,246,.5),0 0 24px rgba(34,211,238,.25);border-radius:10px}
+.cube b:nth-child(1){transform:translateZ(75px)}.cube b:nth-child(2){transform:rotateY(90deg) translateZ(75px)}.cube b:nth-child(3){transform:rotateY(180deg) translateZ(75px)}.cube b:nth-child(4){transform:rotateY(-90deg) translateZ(75px)}.cube b:nth-child(5){transform:rotateX(90deg) translateZ(75px)}.cube b:nth-child(6){transform:rotateX(-90deg) translateZ(75px)}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.grid h3{font-size:19px;margin-bottom:6px}
+ul{padding-left:18px;color:var(--mute);font-size:15px;margin:12px 0}li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(139,92,246,.18);color:#d6ccff;border:1px solid var(--line)}
+.mute{color:var(--mute);font-size:14px}
+.row{display:flex;justify-content:space-between;font-size:14px}
+.bar{height:8px;border-radius:9px;background:var(--g0);margin:7px 0 16px;overflow:hidden}.bar span{display:block;height:100%;width:0;border-radius:9px;transition:width 1s}
+.big{font:800 clamp(50px,9vw,84px)/1 Unbounded;background:linear-gradient(120deg,var(--c),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{font:800 36px Unbounded}
+.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;margin-bottom:18px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px}.top b{font:800 18px Unbounded}.top span{color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto;padding-bottom:6px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:3px;width:max-content;min-height:100px}
+.heat i{border-radius:3px;background:var(--g0)}.heat i[data-l="1"]{background:var(--g1)}.heat i[data-l="2"]{background:var(--g2)}.heat i[data-l="3"]{background:var(--g3)}.heat i[data-l="4"]{background:var(--g4)}
+.legend{display:flex;gap:4px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:12px;color:var(--mute)}.legend i{width:12px;height:12px;border-radius:3px;display:block}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g3);margin-right:7px;animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}}
+.edu{display:grid;gap:14px}.edu div{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:780px){.hero{grid-template-columns:1fr;min-height:0}.scene{height:240px}.stats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="floor"></div>
+<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#stats">Coding stats</a><a href="#contact">Contact</a></nav>
+
+<section class="page" id="home"><div class="in hero">
+ <div><h1>Saurabh Saini</h1><h3 style="font-size:20px;margin-top:12px;color:var(--c)">Full Stack Developer · MERN · Java</h3>
+ <p>I build web apps people enjoy using, and I solve DSA problems every day. Explore the pages above to see my work.</p>
+ <div class="btns"><a class="btn main" href="#projects">View projects</a><a class="btn" id="lGit" target="_blank" rel="noopener">GitHub</a><a class="btn" id="lLc" target="_blank" rel="noopener">LeetCode</a><a class="btn" id="lIn" target="_blank" rel="noopener">LinkedIn</a></div></div>
+ <div class="scene"><div class="cube"><b>React</b><b>Node</b><b>Java</b><b>Mongo</b><b>JS</b><b>SQL</b></div></div>
+</div></section>
+
+<section class="page" id="about"><div class="in"><h2>About me</h2><p class="sub">Mathura, India</p>
+ <div class="grid"><div class="card tilt"><h3>Who I am</h3><p class="mute" style="font-size:15px">B.Tech Computer Science student at GLA University who loves building complete products, from the React interface to the database behind it. I also work with Gemini API, tool calling and AI agents.</p></div>
+ <div class="card tilt edu"><h3>Education</h3><div><b>B.Tech CSE, GLA University</b><span class="mute">CGPA 7.73 · June 2027</span></div><div><b>Intermediate</b><span class="mute">87.6% · 2023</span></div><div><b>High School</b><span class="mute">93% · 2021</span></div></div>
+ <div class="card tilt"><h3>Training</h3><p><b>Full Stack Development, JOVAC GLA</b></p><p class="mute">June – July 2025. React, Node.js, REST APIs, database connectivity and deployment.</p></div>
+ <div class="card tilt"><h3>Certificates</h3><ul><li>NPTEL, Computer Science and Software Engineering</li><li>Flutter Learning, Cisco thingQbator</li><li>SQL Intermediate and Advanced, HackerRank</li></ul></div></div></div></section>
+
+<section class="page" id="skills"><div class="in"><h2>Skills</h2><p class="sub">Move your mouse over a card.</p>
+ <div class="grid">
+ <div class="card tilt"><h3>Languages</h3><div class="tags"><span>Java</span><span>JavaScript</span><span>Python</span><span>C</span><span>SQL</span></div></div>
+ <div class="card tilt"><h3>Frontend</h3><div class="tags"><span>React.js</span><span>Tailwind CSS</span><span>Recharts</span><span>HTML5</span><span>CSS3</span></div></div>
+ <div class="card tilt"><h3>Backend and data</h3><div class="tags"><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>MongoDB</span><span>MySQL</span><span>JWT Auth</span></div></div>
+ <div class="card tilt"><h3>Generative AI</h3><div class="tags"><span>Gemini API</span><span>Prompt Engineering</span><span>Tool Calling</span><span>AI Agents</span></div></div>
+ <div class="card tilt"><h3>Computer science</h3><div class="tags"><span>DSA</span><span>OOP</span><span>DBMS</span><span>OS</span><span>Networks</span></div></div>
+ <div class="card tilt"><h3>Tools</h3><div class="tags"><span>Git</span><span>GitHub</span><span>VS Code</span></div></div></div></div></section>
+
+<section class="page" id="projects"><div class="in"><h2>Projects</h2><p class="sub">Things I built end to end.</p>
+ <div class="grid">
+ <article class="card tilt"><h3>Student Performance Analytics and Early-Risk Detection</h3><div class="mute">MERN stack · Role-based dashboards</div><ul><li>Turns marks and attendance data into charts, rankings and reports, and flags at-risk students automatically so teachers can help before exams.</li><li>Admin, Teacher and Student dashboards with JWT login, bcrypt-hashed passwords and admin approval for teacher accounts.</li><li>Add records manually or upload CSV files, each saved as its own dataset. Export rankings, risk lists and reports as CSV or PDF.</li><li>A student is flagged if average marks are below 50%, attendance is below 75%, or any subject is below 40%, with the reason shown.</li></ul><div class="tags"><span>React 18</span><span>Vite</span><span>Tailwind CSS</span><span>Recharts</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span></div><div class="btns" style="margin-top:16px"><a class="btn main" href="https://student-management-system-silk-kappa.vercel.app/" target="_blank" rel="noopener">Live demo</a></div></article>
+ <article class="card tilt"><h3>HelpHive</h3><div class="mute">Home services platform · MERN stack</div>
+ <p style="margin-top:12px;font-size:15px">Finding a trusted cook, maid or babysitter usually means asking around and hoping for the best. HelpHive puts verified helper profiles, booking, reviews and chat in one place, so families can find help and book it in a few clicks.</p>
+ <ul><li><b>Find the right helper:</b> browse service providers by category, view their profiles and read reviews from other users.</li><li><b>Book with ease:</b> request a booking and track it through a booking management flow for both users and helpers.</li><li><b>Stay in touch:</b> built-in chat and notifications keep users and helpers updated.</li><li><b>Secure and role-based:</b> authentication with separate experiences for users and helpers.</li><li><b>Production ready:</b> React frontend and Node/Express REST API deployed as separate services, with data on MongoDB Atlas.</li></ul>
+ <div class="tags"><span>React.js</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>MongoDB Atlas</span><span>REST APIs</span></div><div class="btns" style="margin-top:16px"><a class="btn main" href="https://help-hive-services.vercel.app/" target="_blank" rel="noopener">Live demo</a></div></article>
+ <article class="card tilt"><h3>Parking Management System</h3><div class="mute">Core Java · Maven · Hibernate</div><ul><li>Automates vehicle check-in, checkout and slot allocation.</li><li>Min-Heap and HashMap for fast slot lookup.</li><li>OOP, SOLID, Singleton, Factory and DAO patterns.</li></ul><div class="tags"><span>Java</span><span>Hibernate</span><span>Maven</span><span>Design Patterns</span></div></article></div></div></section>
+
+<section class="page" id="stats"><div class="in"><h2>Coding stats</h2><p class="sub">Pulled live from GitHub and LeetCode.</p>
+ <div class="stats">
+  <div class="card tilt"><div class="mute">LeetCode solved</div><div class="big" id="lcTotal">320+</div><div class="mute" id="lcNote">Fetching…</div></div>
+  <div class="card tilt"><div class="mute" style="margin-bottom:12px">Difficulty split</div>
+   <div class="row"><span>Easy</span><b id="e">–</b></div><div class="bar"><span id="eb" style="background:#22c55e"></span></div>
+   <div class="row"><span>Medium</span><b id="m">–</b></div><div class="bar"><span id="mb" style="background:#ffb547"></span></div>
+   <div class="row"><span>Hard</span><b id="h">–</b></div><div class="bar"><span id="hb" style="background:#f87171"></span></div></div>
+  <div class="card tilt"><div class="num" id="repos">–</div><div class="mute">GitHub repositories</div><br><div class="num" id="fol">–</div><div class="mute">followers</div><br><div class="num">250+</div><div class="mute">Hyperskill problems</div></div></div>
+ <div class="card" style="margin-bottom:18px"><div class="top"><b><span class="live"></span><span id="gTotal">–</span> GitHub contributions</b><span id="gNote">Loading…</span></div><div class="scroll"><div id="heat" class="heat"></div></div><div class="legend">Less <i style="background:var(--g0)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g3)"></i><i style="background:var(--g4)"></i> More</div></div>
+ <div class="card"><div class="top"><b><span class="live"></span><span id="lcSubs">–</span> LeetCode submissions</b><span id="lcgNote">Loading…</span></div><div class="scroll"><div id="lcheat" class="heat"></div></div><div class="legend">Less <i style="background:var(--g0)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g3)"></i><i style="background:var(--g4)"></i> More</div></div>
+</div></section>
+
+<section class="page" id="contact"><div class="in" style="text-align:center;padding-top:6vh"><h2>Let’s build something.</h2><p class="sub">Open to internships and full stack roles.</p>
+ <div class="btns" style="justify-content:center"><a class="btn main" href="mailto:saurabh.saini_cs23@gla.ac.in">Email me</a><a class="btn" href="tel:+919761997426">+91 97619 97426</a><a class="btn" id="lGit2" target="_blank" rel="noopener">GitHub</a><a class="btn" id="lLc2" target="_blank" rel="noopener">LeetCode</a><a class="btn" id="lIn2" target="_blank" rel="noopener">LinkedIn</a></div></div></section>
+
+<script>
+/* pages */
+const pages=[...document.querySelectorAll(".page")],links=[...document.querySelectorAll("nav a")];
+function route(){const h=(location.hash||"#home").slice(1);const id=pages.some(p=>p.id===h)?h:"home";
+ pages.forEach(p=>p.classList.toggle("show",p.id===id));links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id));
+ document.getElementById(id).scrollTop=0;document.title="Saurabh Saini – "+id[0].toUpperCase()+id.slice(1)}
+addEventListener("hashchange",route);route();
+/* 3D tilt */
+document.querySelectorAll(".tilt").forEach(c=>{
+ c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`});
+ c.addEventListener("mouseleave",()=>c.style.transform="")});
+/* ====== EDIT ONLY THIS BLOCK ====== */
+const CFG = {
+  github:   "saurabh29-11",
+  leetcode: "Saurabh29_11",
+  linkedin: "https://www.linkedin.com/in/saurabh-saini-a2846b299/",
+  fallbackLeetCode: {total:320, easy:0, medium:0, hard:0}   // shown if the API is down
+};
+/* ================================== */
+const $ = id => document.getElementById(id);
+$("lGit").href = "https://github.com/" + CFG.github;
+$("lLc").href  = "https://leetcode.com/u/" + CFG.leetcode;
+$("lIn").href  = CFG.linkedin; $("lIn2").href = CFG.linkedin; $("lGit2").href = $("lGit").href; $("lLc2").href = $("lLc").href;
+
+async function getJSON(url){ const r = await fetch(url); if(!r.ok) throw new Error(r.status); return r.json(); }
+
+/* GitHub green-dot graph (last 12 months) */
+(async () => {
+  try {
+    const d = await getJSON(`https://github-contributions-api.jogruber.de/v4/${CFG.github}?y=last`);
+    const days = d.contributions;
+    const pad = new Date(days[0].date).getDay();
+    let html = "<i style='visibility:hidden'></i>".repeat(pad);
+    html += days.map(x => `<i data-l="${x.level}" title="${x.count} contributions on ${x.date}"></i>`).join("");
+    $("heat").innerHTML = html;
+    $("gTotal").textContent = days.reduce((a,x)=>a+x.count,0).toLocaleString();
+    $("gNote").textContent = "Updates automatically from GitHub";
+    $("heat").parentElement.scrollLeft = 99999;
+  } catch(e){ $("gNote").textContent = "Set your GitHub username in the config block."; }
+})();
+
+/* GitHub profile numbers */
+(async () => {
+  try {
+    const u = await getJSON(`https://api.github.com/users/${CFG.github}`);
+    $("repos").textContent = u.public_repos; $("fol").textContent = u.followers;
+  } catch(e){ $("repos").textContent = "–"; $("fol").textContent = "–"; }
+})();
+
+/* LeetCode counts + submission calendar */
+function showLC(s){
+  $("lcTotal").textContent = s.total;
+  [["e","easy"],["m","medium"],["h","hard"]].forEach(([k,n]) => $(k).textContent = s[n] || "–");
+  const max = {easy:900, medium:1900, hard:850};
+  [["eb","easy"],["mb","medium"],["hb","hard"]].forEach(([k,n]) => $(k).style.width = Math.min(100,((s[n]||0)/max[n])*100) + "%");
+}
+function toObj(c){ if(!c) return {}; if(typeof c === "string"){ try{ return JSON.parse(c); }catch(e){ return {}; } } return c; }
+function drawLCHeat(cal){
+  const byDay = {};
+  for(const ts in cal){ const k = new Date(ts*1000).toISOString().slice(0,10); byDay[k] = (byDay[k]||0) + cal[ts]; }
+  const days = []; const today = new Date(); today.setUTCHours(0,0,0,0);
+  for(let i=364;i>=0;i--){ const d = new Date(today - i*864e5); days.push(d.toISOString().slice(0,10)); }
+  const lvl = n => n===0?0 : n<3?1 : n<6?2 : n<10?3 : 4;
+  const pad = new Date(days[0]).getUTCDay();
+  let html = "<i style='visibility:hidden'></i>".repeat(pad);
+  let total = 0;
+  html += days.map(d => { const n = byDay[d]||0; total += n; return `<i data-l="${lvl(n)}" title="${n} submissions on ${d}"></i>`; }).join("");
+  $("lcheat").innerHTML = html; $("lcSubs").textContent = total.toLocaleString();
+  $("lcgNote").textContent = "Updates automatically from LeetCode";
+  $("lcheat").parentElement.scrollLeft = 99999;
+}
+async function fetchLC(u){
+  const norm = d => ({total:d.totalSolved, easy:d.easySolved, medium:d.mediumSolved, hard:d.hardSolved, cal:toObj(d.submissionCalendar)});
+  const sources = [
+    `https://leetcode-stats.tashif.codes/${u}`,
+    `https://leetcode-stats-api.herokuapp.com/${u}`
+  ];
+  for(const url of sources){
+    try{ const d = await getJSON(url); if(d.status !== "error" && d.totalSolved != null) return norm(d); }catch(e){}
+  }
+  const base = `https://alfa-leetcode-api.onrender.com/${u}`;
+  const [sv, cl] = await Promise.all([getJSON(base+"/solved").catch(()=>null), getJSON(base+"/calendar").catch(()=>null)]);
+  if(sv && sv.solvedProblem != null) return {total:sv.solvedProblem, easy:sv.easySolved, medium:sv.mediumSolved, hard:sv.hardSolved, cal:toObj(cl&&cl.submissionCalendar)};
+  throw new Error("LeetCode APIs unavailable");
+}
+(async () => {
+  try {
+    const d = await fetchLC(CFG.leetcode);
+    try{ localStorage.setItem("lcCache", JSON.stringify(d)); }catch(e){}
+    if(d.total != null){ showLC(d); $("lcNote").textContent = "Live from LeetCode"; }
+    else { showLC(CFG.fallbackLeetCode); $("lcNote").textContent = "Live count unavailable right now"; }
+    if(Object.keys(d.cal).length) drawLCHeat(d.cal); else $("lcgNote").textContent = "Calendar unavailable right now";
+  } catch(e){
+    let c = null; try{ c = JSON.parse(localStorage.getItem("lcCache")); }catch(x){}
+    if(c && c.total != null){ showLC(c); $("lcNote").textContent = "Last saved count (live API busy)"; if(c.cal && Object.keys(c.cal).length) drawLCHeat(c.cal); }
+    else { showLC(CFG.fallbackLeetCode); $("lcNote").textContent = "Live count unavailable right now"; $("lcgNote").textContent = "Calendar unavailable right now"; }
+  }
+})();
+</script></body></html>
