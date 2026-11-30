@@ -131,8 +131,13 @@ $("lGit").href = "https://github.com/" + CFG.github;
 $("lLc").href  = "https://leetcode.com/u/" + CFG.leetcode;
 $("lIn").href  = CFG.linkedin; $("lIn2").href = CFG.linkedin; $("lGit2").href = $("lGit").href; $("lLc2").href = $("lLc").href;
 
-async function getJSON(url){ const r = await fetch(url); if(!r.ok) throw new Error(r.status); return r.json(); }
-
+async function getJSON(url) {
+  const r = await fetch(url, {
+    cache: "no-store"
+  });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
 /* GitHub green-dot graph (last 12 months) */
 (async () => {
   try {
@@ -178,20 +183,63 @@ function drawLCHeat(cal){
   $("lcgNote").textContent = "Updates automatically from LeetCode";
   $("lcheat").parentElement.scrollLeft = 99999;
 }
-async function fetchLC(u){
-  const norm = d => ({total:d.totalSolved, easy:d.easySolved, medium:d.mediumSolved, hard:d.hardSolved, cal:toObj(d.submissionCalendar)});
+
+async function fetchLC(u) {
+  const refresh = Date.now();
+
   const sources = [
-    `https://leetcode-stats.tashif.codes/${u}`,
-    `https://leetcode-stats-api.herokuapp.com/${u}`
+    `https://leetcode-stats.tashif.codes/${u}/stats?refresh=${refresh}`,
+    `https://leetcode-stats.tashif.codes/${u}?refresh=${refresh}`,
+    `https://leetcode-stats-api.herokuapp.com/${u}?refresh=${refresh}`
   ];
-  for(const url of sources){
-    try{ const d = await getJSON(url); if(d.status !== "error" && d.totalSolved != null) return norm(d); }catch(e){}
+
+  for (const url of sources) {
+    try {
+      const d = await getJSON(url);
+
+      if (d.status === "error") continue;
+
+      const s = d.data || d;
+
+      const total = d.totalSolved ?? s.totalSolved;
+      const easy = d.easySolved ?? s.byDifficulty?.easy ?? s.easySolved;
+      const medium = d.mediumSolved ?? s.byDifficulty?.medium ?? s.mediumSolved;
+      const hard = d.hardSolved ?? s.byDifficulty?.hard ?? s.hardSolved;
+
+      if (total != null) {
+        return {
+          total,
+          easy: easy ?? 0,
+          medium: medium ?? 0,
+          hard: hard ?? 0,
+          cal: toObj(d.submissionCalendar || s.submissionCalendar)
+        };
+      }
+    } catch (e) {
+      console.log("LeetCode API failed:", e.message);
+    }
   }
+
   const base = `https://alfa-leetcode-api.onrender.com/${u}`;
-  const [sv, cl] = await Promise.all([getJSON(base+"/solved").catch(()=>null), getJSON(base+"/calendar").catch(()=>null)]);
-  if(sv && sv.solvedProblem != null) return {total:sv.solvedProblem, easy:sv.easySolved, medium:sv.mediumSolved, hard:sv.hardSolved, cal:toObj(cl&&cl.submissionCalendar)};
+
+  const [sv, cl] = await Promise.all([
+    getJSON(base + "/solved?refresh=" + refresh).catch(() => null),
+    getJSON(base + "/calendar?refresh=" + refresh).catch(() => null)
+  ]);
+
+  if (sv && sv.solvedProblem != null) {
+    return {
+      total: sv.solvedProblem,
+      easy: sv.easySolved,
+      medium: sv.mediumSolved,
+      hard: sv.hardSolved,
+      cal: toObj(cl && cl.submissionCalendar)
+    };
+  }
+
   throw new Error("LeetCode APIs unavailable");
 }
+
 (async () => {
   try {
     const d = await fetchLC(CFG.leetcode);
