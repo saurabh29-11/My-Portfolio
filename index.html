@@ -97,6 +97,16 @@ nav a.on{background:linear-gradient(135deg,var(--c),var(--v),var(--p))}
 .frame:after{content:"";position:absolute;inset:-34px;border-radius:inherit;border:1px solid rgba(34,211,238,.25);transform:translateZ(-80px);animation:mo 9s ease-in-out infinite reverse}
 @keyframes mo{0%,100%{border-radius:62% 38% 54% 46% / 48% 56% 44% 52%}33%{border-radius:42% 58% 38% 62% / 58% 42% 58% 42%}66%{border-radius:55% 45% 63% 37% / 40% 62% 38% 60%}}
 @keyframes spn{to{transform:translateZ(-50px) rotate(360deg)}}
+
+#projects .in{max-width:1260px}
+.pj{grid-template-columns:repeat(3,1fr);align-items:stretch;gap:20px}
+.pj article:first-child{grid-column:auto}
+.pj article{display:flex;flex-direction:column;padding:24px}
+.pj article .tags{margin-top:4px}
+.pj article .btns{margin-top:auto!important;padding-top:18px}
+.pj h3{font-size:20px;padding-right:44px}
+.no{font-size:42px}
+@media(max-width:1020px){.pj{grid-template-columns:1fr}}
 </style></head><body>
 <div class="floor"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="glow" id="glow"></div>
 <nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#stats">Coding stats</a><a href="#contact">Contact</a></nav>
